@@ -200,7 +200,8 @@ function HolidaySpecial() {
               <p className="text-[10px] sm:text-xs uppercase tracking-[.18em]">Casa Solena · Edición limitada</p>
               <h2 className="mt-4 font-serif italic text-4xl sm:text-6xl lg:text-7xl leading-[.95]">Holiday<br/>Specials</h2>
               <p className="mt-4 font-serif italic text-xl sm:text-3xl">Tu propósito de Año Nuevo empieza hoy.</p>
-              <p className="mt-3 text-xs sm:text-base">Hasta 35% de descuento o hasta 12 MSI. Comienza en enero de 2027.</p>
+              <p className="mt-3 text-xs sm:text-base">Hasta 35% de descuento o hasta 12 MSI.</p>
+              <p className="mt-3 text-sm sm:text-lg font-semibold">Adquiere tu membresía en diciembre y actívala en enero de 2027.</p>
               <span className="mt-4 inline-block rounded-full bg-[#fff3df] text-[#790d16] px-3 py-2 text-xs sm:text-sm font-bold">Cupo limitado a 12 paquetes</span>
             </div>
             <div className="relative min-h-[300px] sm:min-h-[360px]">
@@ -233,6 +234,7 @@ function HolidaySpecial() {
             <p className="text-[10px] uppercase tracking-widest">Solo 12 paquetes</p>
             <p className="font-serif italic text-2xl mt-1">Holiday Specials</p>
             <p className="mt-1 text-sm">Hasta 35% OFF o 12 MSI</p>
+            <p className="mt-1 text-xs font-semibold">Compra en diciembre y activa tu membresía en enero.</p>
             <span className="inline-flex mt-3 rounded-full px-3 py-2 bg-[#fff3df] text-[#790d16] text-xs font-bold">Ver promoción <ChevronRight className="w-4 h-4 ml-1"/></span>
           </div>
           <div className="relative w-24 sm:w-28 shrink-0"><Image src="/solena-holiday.webp" alt="" fill className="object-cover object-top" sizes="112px"/></div>
