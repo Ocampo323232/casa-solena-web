@@ -396,7 +396,6 @@ export default function StudioLanding() {
           </div>
         )}
 
-        <HolidaySpecial />
         {/* —— HERO MOBILE —— */}
         <section id="hero" className="lg:hidden relative min-h-[80vh] z-0">
           <Image
@@ -490,6 +489,8 @@ export default function StudioLanding() {
             </div>
           </section>
         </div>
+
+        <HolidaySpecial />
 
         {/* —— CLASES —— */}
         <Section id="sec-0">
