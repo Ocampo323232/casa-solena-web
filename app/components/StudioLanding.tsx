@@ -168,31 +168,77 @@ function FituneEmbed({
     </div>
   );
 }
-function AnniversaryBanner() {
+const HOLIDAY_PLANS = [
+  { name: "Trimestre", regular: "$9,117", price: "$6,838", discount: "25%", monthly: "$2,279.33", months: 3, installments: "$2,426.33", total: "$7,279", id: 60934, msi: "https://mpago.li/1vK8phE" },
+  { name: "Semestre", regular: "$17,275", price: "$12,093", discount: "30%", monthly: "$2,015.50", months: 6, installments: "$2,216.83", total: "$13,301", id: 60932, msi: "https://mpago.li/34jbLoS" },
+  { name: "Anualidad", regular: "$32,630", price: "$21,210", discount: "35%", monthly: "$1,767.50", months: 12, installments: "$2,082.67", total: "$24,992", id: 60931, msi: "https://mpago.li/2dnXgmN" },
+];
+
+function HolidaySpecial() {
+  const [active, setActive] = useState(false);
   const [visible, setVisible] = useState(false);
-  const storageKey = "solena-anniversary-2026-dismissed";
+  const storageKey = "solena-holiday-2026-dismissed";
   useEffect(() => {
-    if (Date.now() >= Date.parse("2026-12-07T00:00:00-06:00")) return;
-    try {
-      if (sessionStorage.getItem(storageKey)) return;
-    } catch {}
+    const now = Date.now();
+    if (now < Date.parse("2026-12-10T00:00:00-06:00") || now >= Date.parse("2027-01-01T00:00:00-06:00")) return;
+    setActive(true);
+    try { if (sessionStorage.getItem(storageKey)) return; } catch {}
     setVisible(true);
   }, []);
   function dismiss() {
     setVisible(false);
     try { sessionStorage.setItem(storageKey, "1"); } catch {}
   }
-  if (!visible) return null;
+  if (!active) return null;
   return (
-    <aside aria-label="Aniversario de Casa Solena" className="fixed bottom-20 right-3 left-3 sm:left-auto sm:right-5 sm:w-[380px] z-50 overflow-hidden rounded-2xl shadow-2xl border border-[#d6a777] bg-[#733818] text-[#fff4dc]">
-      <a href="#sec-3" onClick={dismiss} className="block px-6 py-5 pr-11 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white" style={{background: "radial-gradient(ellipse at 15% 0%, #b96b35, transparent 70%), linear-gradient(135deg,#8e411e,#5d2e19)"}}>
-        <span className="block text-[10px] tracking-[0.28em] uppercase">Casa Solena · Un año de sol</span>
-        <span className="block mt-2 font-serif text-[28px] leading-tight">Anniversary Experience</span>
-        <span className="block mt-2 text-sm tracking-wide">5 y 6 de diciembre · $380 MXN</span>
-        <span className="mt-4 inline-flex items-center justify-center rounded-full bg-[#f9dfa1] text-[#58321f] px-5 py-2.5 text-sm font-semibold">Reserva tu lugar <ChevronRight className="w-4 h-4 ml-1" /></span>
-      </a>
-      <button type="button" onClick={dismiss} aria-label="Cerrar anuncio de aniversario" className="absolute top-2 right-2 rounded-full bg-black/30 text-white w-9 h-9 flex items-center justify-center hover:bg-black/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X className="w-5 h-5" /></button>
-    </aside>
+    <>
+      <section id="holiday-special" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="overflow-hidden rounded-3xl bg-[#790d16] text-[#fff3df]">
+          <div className="grid grid-cols-[minmax(0,1fr)_36%] md:grid-cols-[minmax(0,1fr)_30%]">
+            <div className="relative p-5 sm:p-10 lg:p-14 self-center">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[.18em]">Casa Solena · Edición limitada</p>
+              <h2 className="mt-4 font-serif italic text-4xl sm:text-6xl lg:text-7xl leading-[.95]">Holiday<br/>Specials</h2>
+              <p className="mt-4 font-serif italic text-xl sm:text-3xl">Tu propósito de Año Nuevo empieza hoy.</p>
+              <p className="mt-3 text-xs sm:text-base">Hasta 35% de descuento o hasta 12 MSI. Comienza en enero de 2027.</p>
+              <span className="mt-4 inline-block rounded-full bg-[#fff3df] text-[#790d16] px-3 py-2 text-xs sm:text-sm font-bold">Cupo limitado a 12 paquetes</span>
+            </div>
+            <div className="relative min-h-[300px] sm:min-h-[360px]">
+              <Image src="/solena-holiday.webp" alt="Santa vestido de rojo en movimiento" fill className="object-cover object-top" sizes="(max-width: 640px) 36vw, 30vw" />
+            </div>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3 p-3 sm:p-6">
+            {HOLIDAY_PLANS.map((p) => (
+              <article key={p.id} className="flex flex-col rounded-2xl bg-[#fff4e3] text-[#710d16] p-5">
+                <div className="flex items-center justify-between gap-2"><h3 className="font-serif italic text-2xl">{p.name}</h3><span className="font-bold text-lg">{p.discount} OFF</span></div>
+                <p className="mt-4 text-sm line-through opacity-70">{p.regular}</p>
+                <p className="text-3xl font-bold">{p.price}</p>
+                <p className="text-sm mt-1">Equivale a {p.monthly}/mes · pago único</p>
+                {p.months === 12 && <p className="mt-3 rounded-lg bg-[#790d16]/10 p-3 text-sm font-bold">Regalo: lo que resta de diciembre gratis pagando de contado.</p>}
+                <a href={`https://my.fitune.io/casa-solena/checkout/complete_order?kind=membership&productId=${p.id}`} className="mt-4 rounded-xl bg-[#790d16] text-white text-center px-3 py-3 font-semibold hover:brightness-110">Comprar de contado</a>
+                <div className="mt-4 pt-4 border-t border-[#790d16]/20">
+                  <p className="font-bold text-lg">{p.months} MSI de aprox. {p.installments}</p>
+                  <p className="text-sm mt-1">Total: {p.total} MXN</p>
+                  <a href={p.msi} className="mt-3 block rounded-xl border border-[#790d16] text-center px-3 py-3 font-semibold hover:bg-[#790d16]/10">Comprar a {p.months} MSI</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="px-5 pb-5 text-xs text-center">Vigencia del 10 al 31 de diciembre de 2026 o hasta agotar cupo. Precios en MXN. MSI con tarjetas participantes. Descuentos aplicables al pago de contado.</p>
+        </div>
+      </section>
+      {visible && <aside aria-label="Holiday Specials de Casa Solena" className="fixed bottom-20 right-3 left-3 sm:left-auto sm:right-5 sm:w-[390px] z-50 overflow-hidden rounded-2xl shadow-2xl bg-[#790d16] text-[#fff3df]">
+        <a href="#holiday-special" onClick={dismiss} className="flex items-stretch">
+          <div className="flex-1 min-w-0 p-4 pr-2">
+            <p className="text-[10px] uppercase tracking-widest">Solo 12 paquetes</p>
+            <p className="font-serif italic text-2xl mt-1">Holiday Specials</p>
+            <p className="mt-1 text-sm">Hasta 35% OFF o 12 MSI</p>
+            <span className="inline-flex mt-3 rounded-full px-3 py-2 bg-[#fff3df] text-[#790d16] text-xs font-bold">Ver promoción <ChevronRight className="w-4 h-4 ml-1"/></span>
+          </div>
+          <div className="relative w-24 sm:w-28 shrink-0"><Image src="/solena-holiday.webp" alt="" fill className="object-cover object-top" sizes="112px"/></div>
+        </a>
+        <button type="button" onClick={dismiss} aria-label="Cerrar anuncio navideño" className="absolute top-2 right-2 rounded-full bg-black/60 text-white w-8 h-8 flex items-center justify-center"><X className="w-4 h-4"/></button>
+      </aside>}
+    </>
   );
 }
 
@@ -347,6 +393,7 @@ export default function StudioLanding() {
           </div>
         )}
 
+        <HolidaySpecial />
         {/* —— HERO MOBILE —— */}
         <section id="hero" className="lg:hidden relative min-h-[80vh] z-0">
           <Image
@@ -651,7 +698,6 @@ export default function StudioLanding() {
         </footer>
 
         {!menuOpen && <StickyWhatsApp label={t.ctaWhats} />}
-        {!menuOpen && <AnniversaryBanner />}
       </div>
     </MotionConfig>
   );
