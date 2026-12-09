@@ -40,6 +40,7 @@ const BRAND = {
 
 // Set to true when courses are available again.
 const SHOW_COURSES = false;
+const SHOW_EVENTS = false;
 
 const COPY = {
   es: {
@@ -291,7 +292,7 @@ export default function StudioLanding() {
             </a>
 
             <nav className="hidden md:flex items-center gap-6">
-              {t.nav.map((item, i) => (!SHOW_COURSES && i === 4 ? null : (
+              {t.nav.map((item, i) => ((!SHOW_COURSES && i === 4) || (!SHOW_EVENTS && i === 3) ? null : (
                 <a
                   key={i}
                   href={`#sec-${i}`}
@@ -365,7 +366,7 @@ export default function StudioLanding() {
               </div>
 
               <div className="px-6 py-6 space-y-3 overflow-auto">
-                {t.nav.map((item, i) => (!SHOW_COURSES && i === 4 ? null : (
+                {t.nav.map((item, i) => ((!SHOW_COURSES && i === 4) || (!SHOW_EVENTS && i === 3) ? null : (
                   <a
                     key={i}
                     href={`#sec-${i}`}
@@ -561,7 +562,7 @@ export default function StudioLanding() {
   
 
         {/* —— EVENTOS —— */}
-        <Section id="sec-3">
+        {SHOW_EVENTS && <Section id="sec-3">
           <h2 className="text-3xl font-bold mb-8">{t.eventsTitle}</h2>
           <a
             href={BRAND.events}
@@ -578,7 +579,7 @@ export default function StudioLanding() {
             height="1700px"
             mobileWide
           />
-        </Section>
+        </Section>}
 
         {/* —— UBICACIÓN —— */}
         <Section id="sec-5">
