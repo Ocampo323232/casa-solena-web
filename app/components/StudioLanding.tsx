@@ -177,12 +177,14 @@ const HOLIDAY_PLANS = [
 
 function HolidaySpecial() {
   const [active, setActive] = useState(false);
+  const [salesOpen, setSalesOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const storageKey = "solena-holiday-2026-dismissed";
   useEffect(() => {
     const now = Date.now();
-    if (now < Date.parse("2026-12-10T00:00:00-06:00") || now >= Date.parse("2027-01-01T00:00:00-06:00")) return;
+    if (now < Date.parse("2026-12-09T00:00:00-06:00") || now >= Date.parse("2027-01-01T00:00:00-06:00")) return;
     setActive(true);
+    setSalesOpen(now >= Date.parse("2026-12-10T00:00:00-06:00"));
     try { if (sessionStorage.getItem(storageKey)) return; } catch {}
     setVisible(true);
   }, []);
@@ -215,11 +217,11 @@ function HolidaySpecial() {
                 <p className="text-3xl font-bold">{p.price}</p>
                 <p className="text-sm mt-1">Equivale a {p.monthly}/mes · pago único</p>
                 {p.months === 12 && <p className="mt-3 rounded-lg bg-[#790d16]/10 p-3 text-sm font-bold">Regalo: lo que resta de diciembre gratis pagando de contado.</p>}
-                <a href={`https://my.fitune.io/casa-solena/checkout/complete_order?kind=membership&productId=${p.id}`} className="mt-4 rounded-xl bg-[#790d16] text-white text-center px-3 py-3 font-semibold hover:brightness-110">Comprar de contado</a>
+                <a href={salesOpen ? `https://my.fitune.io/casa-solena/checkout/complete_order?kind=membership&productId=${p.id}` : undefined} aria-disabled={!salesOpen} className="mt-4 rounded-xl bg-[#790d16] text-white text-center px-3 py-3 font-semibold hover:brightness-110">{salesOpen ? "Comprar de contado" : "Disponible el 10 de diciembre"}</a>
                 <div className="mt-4 pt-4 border-t border-[#790d16]/20">
                   <p className="font-bold text-lg">{p.months} MSI de aprox. {p.installments}</p>
                   <p className="text-sm mt-1">Total: {p.total} MXN</p>
-                  <a href={p.msi} className="mt-3 block rounded-xl border border-[#790d16] text-center px-3 py-3 font-semibold hover:bg-[#790d16]/10">Comprar a {p.months} MSI</a>
+                  <a href={salesOpen ? p.msi : undefined} aria-disabled={!salesOpen} className="mt-3 block rounded-xl border border-[#790d16] text-center px-3 py-3 font-semibold hover:bg-[#790d16]/10">{salesOpen ? `Comprar a ${p.months} MSI` : "MSI disponibles el 10 de diciembre"}</a>
                 </div>
               </article>
             ))}
